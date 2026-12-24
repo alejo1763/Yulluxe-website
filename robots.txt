@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alejo1763.github.io/Yulluxe/sitemap.xml
