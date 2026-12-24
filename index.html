@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: 'unsafe-inline'; img-src 'self' https: data:; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com 'unsafe-inline';" />
+  <title>YULLUXE | Catálogo Exclusivo de Perfumería</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070707;
+      --surface: #111111;
+      --surface-2: #181818;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-dark: #9c7a1f;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --border: rgba(212, 175, 55, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Banner superior */
+    .top-banner {
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
+      color: #050505;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 7, 7, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--gold);
+    }
+    .brand span {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    nav a:hover { color: var(--gold); }
+
+    .lang-select {
+      background: var(--surface);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .cart-btn {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    .cart-btn:hover {
+      background: var(--gold);
+      color: #050505;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 70px 20px 60px;
+      background: radial-gradient(circle at top, rgba(212, 175, 55, 0.16), transparent 60%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-logo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 35px rgba(212, 175, 55, 0.3);
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      letter-spacing: 4px;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #fff, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 6px 18px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #050505;
+      padding: 12px 28px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 12px 28px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    /* Aviso de Pagos */
+    .payment-notice {
+      max-width: 960px;
+      margin: 40px auto 0;
+      padding: 20px 24px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      text-align: center;
+    }
+    .payment-notice h3 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+    .payment-notice p {
+      font-size: 0.88rem;
+      color: #e0e0e0;
+    }
+
+    /* Historia */
+    .story {
+      max-width: 960px;
+      margin: 40px auto 60px;
+      padding: 40px 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      text-align: center;
+    }
+    .story h2, .catalog-section h2, .contact-section h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.9rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .story p {
+      color: #d4d4d4;
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+    }
+
+    /* Catálogo */
+    .catalog-section {
+      max-width: 1280px;
+      margin: 0 auto 70px;
+      padding: 0 20px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin: 26px 0 34px;
+    }
+    .filters input, .filters select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      min-width: 210px;
+    }
+    .filters input:focus, .filters select:focus {
+      border-color: var(--gold);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+    .card-brand {
+      font-size: 0.72rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+    }
+    .card-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      color: #fff;
+      margin: 4px 0 6px;
+    }
+    .card-gender {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+    .card-desc {
+      font-size: 0.84rem;
+      color: #d1d1d1;
+      margin-bottom: 10px;
+    }
+    .card-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .card-meta div { margin-bottom: 4px; }
+    .card-meta strong { color: var(--gold-light); font-weight: 500; }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .card-actions select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 0.78rem;
+      width: 90px;
+    }
+    .btn-reserve {
+      flex: 1;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      color: #050505;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn-reserve:hover { opacity: 0.9; }
+
+    /* Modal Carrito de Reservas */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 520px;
+      padding: 24px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .modal h3 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.85rem;
+    }
+    .remove-item {
+      background: none;
+      border: none;
+      color: #e57373;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    .form-field {
+      margin-top: 12px;
+    }
+    .form-field label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+    .form-field input, .form-field textarea, .form-field select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+    }
+    .modal-pay-note {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    /* Contacto / Footer */
+    .contact-section {
+      text-align: center;
+      padding: 50px 20px;
+      background: #0b0b0b;
+      border-top: 1px solid var(--border);
+    }
+    .contact-section p { color: var(--muted); margin-bottom: 12px; }
+    .phone-highlight {
+      color: var(--gold-light);
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.78rem;
+      color: #666;
+      border-top: 1px solid rgba(212,175,55,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-banner" id="t-banner">
+    Reserva ya para compras en enero · Apertura Oficial: 25 de Enero · Vía WhatsApp: +504 3373-1784
+  </div>
+
+  <header>
+    <a href="#" class="brand">
+      <img src="logo.png" alt="Yulluxe Logo" onerror="this.style.display='none'" />
+      <span>YULLUXE</span>
+    </a>
+    <div class="nav-actions">
+      <nav>
+        <a href="#historia" id="t-nav-story">Historia</a>
+        <a href="#catalogo" id="t-nav-catalog">Catálogo</a>
+        <a href="#contacto" id="t-nav-contact">Contacto</a>
+      </nav>
+      <select class="lang-select" id="langSelect" aria-label="Language">
+        <option value="es">🇪🇸 Español</option>
+        <option value="en">🇺🇸 English</option>
+        <option value="it">🇮🇹 Italiano</option>
+        <option value="fr">🇫🇷 Français</option>
+      </select>
+      <button class="cart-btn" onclick="openCart()">
+        <span id="t-cart-label">Reservas</span> (<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img src="logo.png" alt="Yulluxe Logo" class="hero-logo" onerror="this.style.display='none'" />
+    <div class="hero-badge" id="t-hero-badge">Reserva ya para compras en enero · 25 de Enero</div>
+    <h1>YULLUXE</h1>
+    <p id="t-hero-sub">
+      Alta perfumería de diseñador y nicho. Explora nuestras 105 fragancias icónicas y reserva ya para tus compras en enero. Te atendemos directamente por WhatsApp.
+    </p>
+    <div class="cta-group">
+      <a href="#catalogo" class="btn-gold" id="t-btn-explore">Explorar Catálogo</a>
+      <a href="https://wa.me/50433731784?text=Hola%20Yulluxe%2C%20quiero%20reservar%20perfumes%20para%20compras%20en%20enero." target="_blank" rel="noopener noreferrer" class="btn-outline" id="t-btn-wa">Reservar por WhatsApp</a>
+    </div>
+  </section>
+
+  <div class="payment-notice">
+    <h3 id="t-pay-title">Información de Reservas y Pagos</h3>
+    <p id="t-pay-desc">
+      Reserva ya para compras en enero. Los pagos se realizan únicamente vía <strong>transferencia bancaria</strong>, pudiendo elegir pagar en <strong>dólares (USD) o en lempiras (HNL)</strong>. Consulta disponibilidad y detalles al +504 3373-1784.
+    </p>
+  </div>
+
+  <section class="story" id="historia">
+    <h2 id="t-story-title">Nuestra Historia</h2>
+    <p id="t-story-p1">
+      Un perfume es mucho más que un aroma: es la firma invisible que define tu presencia y guarda tus recuerdos más memorables. En <strong>Yulluxe</strong> nacemos con la pasión de acercar las fragancias más icónicas, elegantes y exclusivas del mundo a quienes valoran la distinción en cada detalle.
+    </p>
+    <p id="t-story-p2">
+      Desde los clásicos franceses e italianos hasta las casas nicho más codiciadas, cada fragancia en nuestro catálogo ha sido cuidadosamente seleccionada. Prepárate para nuestra <strong>gran apertura el 25 de enero</strong>: ya puedes apartar tus favoritas y recibir asesoría personalizada directamente por WhatsApp.
+    </p>
+  </section>
+
+  <section class="catalog-section" id="catalogo">
+    <h2 id="t-catalog-title">Catálogo Maestro (105 Fragancias)</h2>
+    <div class="filters">
+      <input type="text" id="searchInput" placeholder="Buscar perfume, marca o nota..." />
+      <select id="brandFilter">
+        <option value="">Todas las marcas</option>
+      </select>
+      <select id="genderFilter">
+        <option value="">Todos los géneros</option>
+        <option value="Masculino">Masculino</option>
+        <option value="Femenino">Femenino</option>
+        <option value="Unisex">Unisex</option>
+      </select>
+    </div>
+    <div class="grid" id="perfumeGrid"></div>
+  </section>
+
+  <section class="contact-section" id="contacto">
+    <h2 id="t-contact-title">Haz tu Reserva</h2>
+    <p id="t-contact-desc">Reserva ya para compras en enero (apertura 25 de enero). Pagos vía transferencia en dólares o lempiras.</p>
+    <span class="phone-highlight">Tel / WhatsApp: +504 3373-1784</span>
+    <div class="cta-group">
+      <a href="https://wa.me/50433731784?text=Hola%20Yulluxe%2C%20me%20gustar%C3%ADa%20reservar%20perfumes%20para%20compras%20en%20enero." target="_blank" rel="noopener noreferrer" class="btn-gold">WhatsApp: +504 3373-1784</a>
+      <a href="https://www.instagram.com/yulluxe/" target="_blank" rel="noopener noreferrer" class="btn-outline">Instagram: @yulluxe</a>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 YULLUXE · Tel: +504 3373-1784 · Apertura 25 de Enero
+  </footer>
+
+  <!-- Modal Carrito -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal">
+      <h3>
+        <span id="t-modal-title">Tu Lista de Reservas</span>
+        <button class="close-btn" onclick="closeCart()">×</button>
+      </h3>
+      <div id="cartItems"></div>
+      <div class="form-field">
+        <label id="t-lbl-name">Tu nombre</label>
+        <input type="text" id="custName" placeholder="Ej. Sofía López" />
+      </div>
+      <div class="form-field">
+        <label id="t-lbl-currency">Moneda preferida para transferencia</label>
+        <select id="custCurrency">
+          <option value="Lempiras (HNL)">Lempiras (HNL) - Transferencia</option>
+          <option value="Dólares (USD)">Dólares (USD) - Transferencia</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label id="t-lbl-notes">¿Alguna consulta o preferencia adicional?</label>
+        <textarea id="custNotes" rows="2" placeholder="Ej. Ciudad de entrega, dudas sobre tamaños..."></textarea>
+      </div>
+      <div class="modal-pay-note" id="t-modal-pay-note">
+        Nota: Reserva ya para compras en enero. Los pagos se coordinan vía transferencia bancaria en dólares o lempiras al +504 3373-1784.
+      </div>
+      <div style="margin-top: 16px;">
+        <button class="btn-gold" style="width:100%;" onclick="sendWhatsAppOrder()" id="t-btn-send-wa">
+          Enviar Reserva por WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const i18n = {
+      es: {
+        banner: "Reserva ya para compras en enero · Apertura Oficial: 25 de Enero · Vía WhatsApp: +504 3373-1784",
+        navStory: "Historia", navCatalog: "Catálogo", navContact: "Contacto",
+        cartLabel: "Reservas",
+        heroBadge: "Reserva ya para compras en enero · 25 de Enero",
+        heroSub: "Alta perfumería de diseñador y nicho. Explora nuestras 105 fragancias icónicas y reserva ya para tus compras en enero. Te atendemos directamente por WhatsApp.",
+        btnExplore: "Explorar Catálogo", btnWa: "Reservar por WhatsApp",
+        payTitle: "Información de Reservas y Pagos",
+        payDesc: "Reserva ya para compras en enero. Los pagos se realizan únicamente vía transferencia bancaria, pudiendo elegir pagar en dólares (USD) o en lempiras (HNL). Consulta disponibilidad y detalles al +504 3373-1784.",
+        storyTitle: "Nuestra Historia",
+        storyP1: "Un perfume es mucho más que un aroma: es la firma invisible que define tu presencia y guarda tus recuerdos más memorables. En Yulluxe nacemos con la pasión de acercar las fragancias más icónicas, elegantes y exclusivas del mundo a quienes valoran la distinción en cada detalle.",
+        storyP2: "Desde los clásicos franceses e italianos hasta las casas nicho más codiciadas, cada fragancia en nuestro catálogo ha sido cuidadosamente seleccionada. Prepárate para nuestra gran apertura el 25 de enero: ya puedes apartar tus favoritas y recibir asesoría personalizada directamente por WhatsApp.",
+        catalogTitle: "Catálogo Maestro (105 Fragancias)",
+        searchPlaceholder: "Buscar perfume, marca o nota...",
+        allBrands: "Todas las marcas", allGenders: "Todos los géneros",
+        genderMap: { Masculino: "Masculino", Femenino: "Femenino", Unisex: "Unisex" },
+        notes: "Notas", duration: "Duración", sillage: "Estela", ideal: "Uso",
+        reserveBtn: "Reservar",
+        contactTitle: "Haz tu Reserva",
+        contactDesc: "Reserva ya para compras en enero (apertura 25 de enero). Pagos vía transferencia en dólares o lempiras.",
+        modalTitle: "Tu Lista de Reservas",
+        lblName: "Tu nombre",
+        lblCurrency: "Moneda preferida para transferencia",
+        lblNotes: "¿Alguna consulta o preferencia adicional?",
+        modalPayNote: "Nota: Reserva ya para compras en enero. Los pagos se coordinan vía transferencia bancaria en dólares o lempiras al +504 3373-1784.",
+        sendWa: "Enviar Reserva por WhatsApp",
+        emptyCart: "Aún no has agregado perfumes a tu reserva.",
+        remove: "Quitar",
+        waIntro: "Hola Yulluxe, quiero reservar estos perfumes para compras en enero:"
+      },
+      en: {
+        banner: "Reserve now for January purchases · Official Opening: January 25 · WhatsApp: +504 3373-1784",
+        navStory: "Story", navCatalog: "Catalog", navContact: "Contact",
+        cartLabel: "Reservations",
+        heroBadge: "Reserve now for January purchases · January 25",
+        heroSub: "Luxury designer and niche perfumery. Explore our 105 iconic fragrances and reserve now for your January purchases. Direct assistance via WhatsApp.",
+        btnExplore: "Explore Catalog", btnWa: "Reserve via WhatsApp",
+        payTitle: "Reservation & Payment Information",
+        payDesc: "Reserve now for January purchases. Payments are accepted via bank transfer only, in either US Dollars (USD) or Lempiras (HNL). Contact us at +504 3373-1784.",
+        storyTitle: "Our Story",
+        storyP1: "A perfume is much more than a scent: it is the invisible signature that defines your presence and preserves your most memorable moments. Yulluxe was born with the passion to bring the world's most iconic, elegant, and exclusive fragrances to those who appreciate distinction in every detail.",
+        storyP2: "From French and Italian classics to the most coveted niche houses, every fragrance in our catalog is carefully curated. Get ready for our grand opening on January 25: reserve your favorites today and receive personalized assistance directly via WhatsApp.",
+        catalogTitle: "Master Catalog (105 Fragrances)",
+        searchPlaceholder: "Search perfume, brand, or note...",
+        allBrands: "All brands", allGenders: "All genders",
+        genderMap: { Masculino: "Men", Femenino: "Women", Unisex: "Unisex" },
+        notes: "Notes", duration: "Longevity", sillage: "Sillage", ideal: "Best for",
+        reserveBtn: "Reserve",
+        contactTitle: "Make Your Reservation",
+        contactDesc: "Reserve now for January purchases (opening January 25). Bank transfer payments in USD or Lempiras.",
+        modalTitle: "Your Reservation List",
+        lblName: "Your name",
+        lblCurrency: "Preferred currency for bank transfer",
+        lblNotes: "Any extra questions or preferences?",
+        modalPayNote: "Note: Reserve now for January purchases. Payments are coordinated via bank transfer in USD or Lempiras at +504 3373-1784.",
+        sendWa: "Send Reservation via WhatsApp",
+        emptyCart: "You haven't added any perfumes yet.",
+        remove: "Remove",
+        waIntro: "Hello Yulluxe, I would like to reserve these fragrances for January purchases:"
+      },
+      it: {
+        banner: "Prenota ora per gli acquisti di gennaio · Apertura: 25 Gennaio · WhatsApp: +504 3373-1784",
+        navStory: "Storia", navCatalog: "Catalogo", navContact: "Contatti",
+        cartLabel: "Prenotazioni",
+        heroBadge: "Prenota ora per gli acquisti di gennaio · 25 Gennaio",
+        heroSub: "Alta profumeria di design e di nicchia. Esplora le nostre 105 fragranze iconiche e prenota ora per i tuoi acquisti di gennaio.",
+        btnExplore: "Esplora il Catalogo", btnWa: "Prenota su WhatsApp",
+        payTitle: "Informazioni su Prenotazioni e Pagamenti",
+        payDesc: "Prenota ora per gli acquisti di gennaio. Pagamenti solo tramite bonifico bancario in dollari (USD) o lempiras (HNL). Tel: +504 3373-1784.",
+        storyTitle: "La Nostra Storia",
+        storyP1: "Un profumo è molto più di un aroma: è la firma invisibile che definisce la tua presenza e custodisce i tuoi ricordi più preziosi. Yulluxe nasce dalla passione di portare le fragranze più iconiche, eleganti ed esclusive al mondo.",
+        storyP2: "Dai classici francesi e italiani alle case di nicchia più ambite, ogni fragranza è selezionata con cura. Preparati per la nostra grande apertura il 25 gennaio: prenota subito i tuoi preferiti tramite WhatsApp.",
+        catalogTitle: "Catalogo Maestro (105 Fragranze)",
+        searchPlaceholder: "Cerca profumo, marca o nota...",
+        allBrands: "Tutte le marche", allGenders: "Tutti i generi",
+        genderMap: { Masculino: "Uomo", Femenino: "Donna", Unisex: "Unisex" },
+        notes: "Note", duration: "Durata", sillage: "Scia", ideal: "Uso ideale",
+        reserveBtn: "Prenota",
+        contactTitle: "Prenota Ora",
+        contactDesc: "Prenota ora per gli acquisti di gennaio (apertura 25 gennaio). Pagamenti tramite bonifico in dollari o lempiras.",
+        modalTitle: "La Tua Lista di Prenotazioni",
+        lblName: "Il tuo nome",
+        lblCurrency: "Valuta preferita per il bonifico",
+        lblNotes: "Domande o preferenze aggiuntive?",
+        modalPayNote: "Nota: Prenota ora per gennaio. Pagamenti tramite bonifico in dollari o lempiras al +504 3373-1784.",
+        sendWa: "Invia Prenotazione su WhatsApp",
+        emptyCart: "Non hai ancora aggiunto profumi alla tua prenotazione.",
+        remove: "Rimuovi",
+        waIntro: "Ciao Yulluxe, vorrei prenotare questi profumi per gli acquisti di gennaio:"
+      },
+      fr: {
+        banner: "Réservez dès maintenant pour janvier · Ouverture : 25 Janvier · WhatsApp : +504 3373-1784",
+        navStory: "Histoire", navCatalog: "Catalogue", navContact: "Contact",
+        cartLabel: "Réservations",
+        heroBadge: "Réservez dès maintenant pour janvier · 25 Janvier",
+        heroSub: "Haute parfumerie de créateurs et de niche. Découvrez nos 105 fragrances iconiques et réservez dès maintenant pour vos achats de janvier.",
+        btnExplore: "Explorer le Catalogue", btnWa: "Réserver sur WhatsApp",
+        payTitle: "Informations sur les Réservations et Paiements",
+        payDesc: "Réservez dès maintenant pour vos achats de janvier. Paiement uniquement par virement bancaire en dollars (USD) ou en lempiras (HNL). Tél : +504 3373-1784.",
+        storyTitle: "Notre Histoire",
+        storyP1: "Un parfum est bien plus qu'une odeur : c'est la signature invisible qui définit votre présence. Yulluxe est né de la passion d'offrir les fragrances les plus iconiques, élégantes et exclusives du monde.",
+        storyP2: "Des classiques français et italiens aux maisons de niche les plus recherchées, chaque fragrance est soigneusement sélectionnée. Préparez-vous pour notre ouverture le 25 janvier : réservez dès maintenant sur WhatsApp.",
+        catalogTitle: "Catalogue Maître (105 Fragrances)",
+        searchPlaceholder: "Rechercher un parfum, une marque...",
+        allBrands: "Toutes les marques", allGenders: "Tous les genres",
+        genderMap: { Masculino: "Homme", Femenino: "Femme", Unisex: "Unisexe" },
+        notes: "Notes", duration: "Tenue", sillage: "Sillage", ideal: "Usage",
+        reserveBtn: "Réserver",
+        contactTitle: "Faites votre Réservation",
+        contactDesc: "Réservez dès maintenant pour janvier (ouverture le 25 janvier). Paiements par virement en dollars ou lempiras.",
+        modalTitle: "Votre Liste de Réservations",
+        lblName: "Votre nom",
+        lblCurrency: "Devise préférée pour le virement",
+        lblNotes: "Questions ou préférences supplémentaires ?",
+        modalPayNote: "Note : Réservez dès maintenant pour janvier. Paiements par virement en dollars ou lempiras au +504 3373-1784.",
+        sendWa: "Envoyer la Réservation sur WhatsApp",
+        emptyCart: "Vous n'avez pas encore ajouté de parfums.",
+        remove: "Retirer",
+        waIntro: "Bonjour Yulluxe, je souhaite réserver ces parfums pour mes achats de janvier :"
+      }
+    };
+
+    const perfumes = [
+      {b:"Chanel",n:"Chanel No. 5",g:"Femenino",d:"Ícono histórico floral y sofisticado.",no:"Aldehídos, ylang-ylang, rosa, jazmín, vainilla, sándalo.",ml:["35","50","100","200"],du:"8+ h",e:"Fuerte",u:"Formal / Noche"},
+      {b:"Chanel",n:"Coco Mademoiselle",g:"Femenino",d:"Elegancia moderna, juvenil y audaz.",no:"Naranja, bergamota, rosa turca, jazmín, pachulí, vainilla.",ml:["35","50","100","200"],du:"8-10 h",e:"Moderada-Fuerte",u:"Diario / Oficina / Citas"},
+      {b:"Chanel",n:"Bleu de Chanel EDP",g:"Masculino",d:"Referente mundial de elegancia y versatilidad.",no:"Pomelo, limón, menta, jengibre, incienso, cedro, sándalo.",ml:["50","100","150"],du:"7-9 h",e:"Moderada",u:"Todo terreno / Oficina / Noche"},
+      {b:"Chanel",n:"Chance Eau Tendre",g:"Femenino",d:"Floral frutal fresco, delicado y alegre.",no:"Membrillo, toronja, jacinto, jazmín, iris, almizcle blanco.",ml:["35","50","100","150"],du:"5-7 h",e:"Suave-Moderada",u:"Día / Primavera"},
+      {b:"Chanel",n:"Allure Homme Sport",g:"Masculino",d:"Deportivo, cremoso y chispeante.",no:"Naranja, notas marinas, aldehídos, pimienta, haba tonka, almizcle.",ml:["50","100","150"],du:"6-8 h",e:"Moderada",u:"Diario / Verano / Deporte"},
+      {b:"Chanel",n:"Gabrielle Chanel",g:"Femenino",d:"Floral solar, radiante y femenino.",no:"Flor de azahar, ylang-ylang, jazmín, nardos, mandarina, sándalo.",ml:["35","50","100"],du:"6-8 h",e:"Moderada",u:"Día / Oficina"},
+      {b:"Chanel",n:"Allure Homme Sport Eau Extrême",g:"Masculino",d:"Versión más dulce, tonka y duradera.",no:"Menta, mandarina, ciprés, pimienta, haba tonka, almizcle.",ml:["50","100","150"],du:"8-9 h",e:"Moderada-Fuerte",u:"Todo uso / Citas"},
+      {b:"Christian Dior",n:"Sauvage EDP",g:"Masculino",d:"Fenómeno mundial; fresco, especiado y magnético.",no:"Bergamota, pimienta de Sichuan, lavanda, ambroxan, vainilla.",ml:["30","60","100","200"],du:"8-12 h",e:"Fuerte",u:"Diario / Fiesta / Noche"},
+      {b:"Christian Dior",n:"Sauvage Elixir",g:"Masculino",d:"Concentrado extremo, especiado y licoroso.",no:"Canela, nuez moscada, cardamomo, lavanda, regaliz, sándalo.",ml:["60","100"],du:"12+ h",e:"Muy Fuerte",u:"Noche / Invierno / Formal"},
+      {b:"Christian Dior",n:"J'adore",g:"Femenino",d:"Floral luminoso y sumamente elegante.",no:"Ylang-ylang, rosa damascena, jazmín sambac, pera, melón.",ml:["30","50","100","150"],du:"6-8 h",e:"Moderada",u:"Día / Eventos"},
+      {b:"Christian Dior",n:"Miss Dior EDP",g:"Femenino",d:"Romántico, dulce y de alta costura.",no:"Rosa centifolia, peonía, iris, lirio de los valles, vainilla.",ml:["30","50","100","150"],du:"7-8 h",e:"Moderada",u:"Primavera / Citas"},
+      {b:"Christian Dior",n:"Dior Homme Intense",g:"Masculino",d:"Elegante, atalcado y seductor.",no:"Iris, lavanda, ambrette, pera, cedro de Virginia, vetiver.",ml:["50","100","150"],du:"9-11 h",e:"Moderada-Fuerte",u:"Formal / Noche / Frío"},
+      {b:"Christian Dior",n:"Hypnotic Poison",g:"Femenino",d:"Vainilla oscura, almendrada e hipnótica.",no:"Almendra amarga, coco, ciruela, vainilla, jazmín, sándalo.",ml:["30","50","100"],du:"9-11 h",e:"Fuerte",u:"Noche / Invierno"},
+      {b:"Christian Dior",n:"Fahrenheit",g:"Masculino",d:"Rebelde e icónico acorde de cuero y violeta.",no:"Hoja de violeta, cuero, mandarina, nuez moscada, cedro, vetiver.",ml:["50","100","200"],du:"7-9 h",e:"Fuerte",u:"Otoño / Noche"},
+      {b:"Yves Saint Laurent",n:"Black Opium",g:"Femenino",d:"Oscuro, adictivo, dulce y moderno.",no:"Café, vainilla, flor de azahar, jazmín, pera, pachulí.",ml:["30","50","90","150"],du:"7-9 h",e:"Fuerte",u:"Noche / Fiesta"},
+      {b:"Yves Saint Laurent",n:"Y Eau de Parfum",g:"Masculino",d:"Limpio, enérgico y muy fácil de gustar.",no:"Manzana verde, jengibre, bergamota, salvia, enebro, haba tonka.",ml:["40","60","100","200"],du:"8-10 h",e:"Fuerte",u:"Diario / Oficina / Salidas"},
+      {b:"Yves Saint Laurent",n:"Libre EDP",g:"Femenino",d:"Floral audaz que mezcla lavanda y vainilla.",no:"Lavanda, mandarina, flor de azahar, jazmín, vainilla, ámbar gris.",ml:["30","50","90","150"],du:"8+ h",e:"Fuerte",u:"Oficina / Noche"},
+      {b:"Yves Saint Laurent",n:"La Nuit de L'Homme",g:"Masculino",d:"El rey de las citas; especiado y suave.",no:"Cardamomo, lavanda, bergamota, cedro, vetiver.",ml:["40","60","100","200"],du:"5-6 h",e:"Íntima-Moderada",u:"Citas / Noche"},
+      {b:"Yves Saint Laurent",n:"Mon Paris",g:"Femenino",d:"Dulce, afrutado y romántico.",no:"Fresa, frambuesa, pera, peonía, jazmín, pachulí, almizcle.",ml:["30","50","90","150"],du:"7-9 h",e:"Moderada-Fuerte",u:"Citas / Día"},
+      {b:"Yves Saint Laurent",n:"MYSLF EDP",g:"Masculino",d:"Moderno, limpio, floral-amaderado y versátil.",no:"Bergamota, flor de azahar, ambrofix, pachulí.",ml:["40","60","100","150"],du:"7-8 h",e:"Moderada",u:"Todo uso / Diario"},
+      {b:"Yves Saint Laurent",n:"Libre Intense",g:"Femenino",d:"Más vainilla, más orquídea y más potencia.",no:"Lavanda, orquídea, flor de azahar, vainilla de Madagascar, tonka.",ml:["30","50","90"],du:"9-11 h",e:"Muy Fuerte",u:"Noche / Otoño-Invierno"},
+      {b:"Giorgio Armani",n:"Acqua di Giò EDT",g:"Masculino",d:"El clásico histórico fresco y acuático.",no:"Notas marinas, lima, bergamota, romero, jazmín, cedro.",ml:["50","100","125","200"],du:"5-7 h",e:"Moderada",u:"Verano / Calor / Diario"},
+      {b:"Giorgio Armani",n:"Acqua di Giò Profondo",g:"Masculino",d:"Acuático profundo, salado y duradero.",no:"Notas marinas, mandarina verde, romero, ciprés, pachulí.",ml:["50","75","125","200"],du:"7-9 h",e:"Moderada-Fuerte",u:"Verano / Oficina"},
+      {b:"Giorgio Armani",n:"Sì EDP",g:"Femenino",d:"Chipre frutal sofisticado y cálido.",no:"Grosella negra, rosa de mayo, fresia, vainilla, maderas rubias.",ml:["30","50","100","150"],du:"8 h",e:"Moderada-Fuerte",u:"Otoño / Eventos"},
+      {b:"Giorgio Armani",n:"Armani Code Parfum",g:"Masculino",d:"Seductor, limpio, atalcado y elegante.",no:"Bergamota, iris, salvia, haba tonka, madera de cedro.",ml:["50","75","125"],du:"8-9 h",e:"Moderada",u:"Noche / Citas"},
+      {b:"Giorgio Armani",n:"Stronger With You Intensely",g:"Masculino",d:"Dulce, cálido y adictivo para el frío.",no:"Toffee, canela, pimienta rosa, enebro, vainilla, ámbar.",ml:["50","100","150"],du:"9-11 h",e:"Muy Fuerte",u:"Noche / Invierno"},
+      {b:"Giorgio Armani",n:"My Way",g:"Femenino",d:"Floral blanco brillante, juvenil y fácil de llevar.",no:"Flor de azahar, bergamota, nardos, jazmín, vainilla, cedro.",ml:["30","50","90","150"],du:"7-9 h",e:"Moderada-Fuerte",u:"Día / Primavera"},
+      {b:"Versace",n:"Eros EDT/EDP",g:"Masculino",d:"Potente, juvenil, dulce y vibrante.",no:"Menta, manzana verde, limón, haba tonka, ambroxan, vainilla.",ml:["30","50","100","200"],du:"9-11 h",e:"Muy Fuerte",u:"Fiesta / Discoteca"},
+      {b:"Versace",n:"Eros Flame",g:"Masculino",d:"Versión cálida, cítrica y especiada de Eros.",no:"Mandarina, pimienta negra, romero, geranio, vainilla, sándalo.",ml:["30","50","100","200"],du:"9-11 h",e:"Fuerte",u:"Noche / Invierno"},
+      {b:"Versace",n:"Bright Crystal",g:"Femenino",d:"Floral frutal fresco, limpio y femenino.",no:"Yuzu, granada, notas heladas, peonía, flor de loto, almizcle.",ml:["30","50","90","200"],du:"5-6 h",e:"Suave-Moderada",u:"Diario / Calor"},
+      {b:"Versace",n:"Dylan Blue",g:"Masculino",d:"Versátil, azul y moderno para todo clima.",no:"Bergamota, toronja, notas acuáticas, ambroxan, incienso.",ml:["30","50","100","200"],du:"7-8 h",e:"Moderada-Fuerte",u:"Diario / Trabajo"},
+      {b:"Versace",n:"Crystal Noir",g:"Femenino",d:"Cremoso, exótico, especiado y misterioso.",no:"Jengibre, cardamomo, coco, gardenia, sándalo, almizcle.",ml:["30","50","90"],du:"8+ h",e:"Fuerte",u:"Noche / Citas"},
+      {b:"Versace",n:"Versace Pour Homme",g:"Masculino",d:"Frescura limpia y mediterránea.",no:"Limón, bergamota, neroli, jacinto, salvia, cedro, tonka.",ml:["30","50","100","200"],du:"5-6 h",e:"Moderada",u:"Verano / Oficina"},
+      {b:"Dolce & Gabbana",n:"Light Blue",g:"Femenino",d:"Frescura mediterránea pura para el calor.",no:"Limón siciliano, manzana Granny Smith, bambú, cedro, almizcle.",ml:["25","50","100","200"],du:"5-6 h",e:"Moderada",u:"Playa / Verano"},
+      {b:"Dolce & Gabbana",n:"Light Blue Eau Intense",g:"Masculino",d:"Acuático salado y súper duradero.",no:"Toronja, mandarina, agua de mar, enebro, almizcle.",ml:["50","100","200"],du:"7-9 h",e:"Moderada-Fuerte",u:"Calor extremo / Verano"},
+      {b:"Dolce & Gabbana",n:"The One for Men EDP",g:"Masculino",d:"Íntimo, cálido, romántico y especiado.",no:"Toronja, cilantro, jengibre, cardamomo, ámbar, tabaco.",ml:["50","100","150"],du:"5-7 h",e:"Íntima-Moderada",u:"Citas / Noche"},
+      {b:"Dolce & Gabbana",n:"The One (Mujer)",g:"Femenino",d:"Floral ambarado cálido y lujoso.",no:"Durazno, lichi, mandarina, lirio, jazmín, vainilla, ámbar.",ml:["30","50","75"],du:"6-8 h",e:"Moderada",u:"Noche / Eventos"},
+      {b:"Dolce & Gabbana",n:"Devotion",g:"Femenino",d:"Gourmand luminoso de limón confitado y vainilla.",no:"Limón confitado, panacota, flor de azahar, ron, vainilla.",ml:["30","50","100"],du:"7-9 h",e:"Moderada-Fuerte",u:"Diario / Citas"},
+      {b:"Dolce & Gabbana",n:"K by Dolce & Gabbana",g:"Masculino",d:"Aromático amaderado limpio y moderno.",no:"Naranja sanguina, limón, enebro, lavanda, salvia, cedro.",ml:["50","100","150"],du:"6-8 h",e:"Moderada",u:"Diario / Oficina"},
+      {b:"Carolina Herrera",n:"Good Girl",g:"Femenino",d:"Frasco en tacón; sensual, dulce y llamativo.",no:"Almendra, café, jazmín sambac, nardos, cacao, haba tonka.",ml:["30","50","80","150"],du:"8-10 h",e:"Fuerte",u:"Noche / Fiesta"},
+      {b:"Carolina Herrera",n:"Very Good Girl",g:"Femenino",d:"Floral frutal vibrante con toque de lichi y rosa.",no:"Lichi, grosella roja, rosa, vainilla, vetiver.",ml:["30","50","80"],du:"8-9 h",e:"Fuerte",u:"Día / Citas / Fiesta"},
+      {b:"Carolina Herrera",n:"212 VIP Black",g:"Masculino",d:"Fiesta pura; dulce, aromático y seductor.",no:"Absenta, anís, hinojo, lavanda, vainilla negra, almizcle.",ml:["50","100","200"],du:"8+ h",e:"Fuerte",u:"Noche / Club"},
+      {b:"Carolina Herrera",n:"212 VIP Rosé",g:"Femenino",d:"Juvenil, burbujeante y fiestero.",no:"Champán rosado, flor de durazno, notas amaderadas, almizcle.",ml:["30","50","80","125"],du:"6-8 h",e:"Moderada",u:"Fiesta / Día"},
+      {b:"Carolina Herrera",n:"Bad Boy Le Parfum",g:"Masculino",d:"Atrevido, especiado y con vibra oscura.",no:"Toronja, pimienta negra, geranio, cuero, vetiver.",ml:["50","100","150"],du:"7-8 h",e:"Fuerte",u:"Noche / Casual"},
+      {b:"Carolina Herrera",n:"CH Men Privé",g:"Masculino",d:"Cuero y whisky; maduro y seductor.",no:"Whisky, pomelo, lavanda, cardamomo, cuero, haba tonka.",ml:["50","100","150"],du:"6-8 h",e:"Moderada",u:"Citas / Noche"},
+      {b:"Jean Paul Gaultier",n:"Le Male Le Parfum",g:"Masculino",d:"Especiado, dulce, elegante y envolvente.",no:"Cardamomo, lavanda, iris, vainilla, maderas.",ml:["75","125","200"],du:"9-11 h",e:"Fuerte",u:"Noche / Citas / Frío"},
+      {b:"Jean Paul Gaultier",n:"Le Male Elixir",g:"Masculino",d:"Bomba dulce de miel, vainilla y tabaco.",no:"Lavanda, menta, vainilla, benjuí, miel, haba tonka, tabaco.",ml:["75","125"],du:"10-12 h",e:"Muy Fuerte",u:"Fiesta / Invierno"},
+      {b:"Jean Paul Gaultier",n:"Ultra Male",g:"Masculino",d:"El rey de las discotecas; pera dulce y vainilla.",no:"Pera, lavanda, menta, canela, vainilla negra, ámbar.",ml:["40","75","125","200"],du:"9-11 h",e:"Muy Fuerte",u:"Discoteca / Fiesta"},
+      {b:"Jean Paul Gaultier",n:"Le Beau Le Parfum",g:"Masculino",d:"Tropical, coco y madera súper seductora.",no:"Piña, coco, iris, sándalo, haba tonka, ámbar.",ml:["75","125"],du:"8-10 h",e:"Fuerte",u:"Verano nocturno / Citas"},
+      {b:"Jean Paul Gaultier",n:"La Belle",g:"Femenino",d:"Pera caramelizada y vainilla altamente adictiva.",no:"Pera, bergamota, vetiver, vainilla.",ml:["30","50","100"],du:"8-10 h",e:"Fuerte",u:"Noche / Citas"},
+      {b:"Jean Paul Gaultier",n:"Scandal",g:"Femenino",d:"Miel, flores blancas y pachulí muy llamativo.",no:"Naranja sanguina, miel, gardenia, cera de abeja, pachulí.",ml:["30","50","80"],du:"9-11 h",e:"Muy Fuerte",u:"Noche / Fiesta"},
+      {b:"Paco Rabanne",n:"1 Million",g:"Masculino",d:"Lingote de oro; dulce, especiado y fiestero.",no:"Mandarina roja, menta, canela, rosa, cuero, ámbar.",ml:["50","100","200"],du:"8-10 h",e:"Muy Fuerte",u:"Fiesta / Frío"},
+      {b:"Paco Rabanne",n:"1 Million Elixir",g:"Masculino",d:"Más manzana, vainilla intensa y calidad.",no:"Manzana, davana, rosa, cedro, vainilla absoluta, tonka.",ml:["50","100","200"],du:"10+ h",e:"Fuerte",u:"Noche / Invierno"},
+      {b:"Paco Rabanne",n:"Invictus",g:"Masculino",d:"Fresco, deportivo y dulce en frasco de trofeo.",no:"Notas marinas, toronja, laurel, madera de gaiac, ámbar gris.",ml:["50","100","200"],du:"7-8 h",e:"Fuerte",u:"Día / Verano"},
+      {b:"Paco Rabanne",n:"Invictus Victory Elixir",g:"Masculino",d:"Vainilla ahumada e incienso potente.",no:"Lavanda, cardamomo, incienso, pachulí, vainilla, tonka.",ml:["50","100","200"],du:"10-12 h",e:"Muy Fuerte",u:"Noche / Invierno"},
+      {b:"Paco Rabanne",n:"Phantom",g:"Masculino",d:"Cremoso, cítrico y moderno frasco de robot.",no:"Lavanda, cáscara de limón, manzana, humo, vainilla, vetiver.",ml:["50","100","150"],du:"7-9 h",e:"Moderada-Fuerte",u:"Casual / Fiesta"},
+      {b:"Paco Rabanne",n:"Olympéa",g:"Femenino",d:"Vainilla salada fresca y diosa mediterránea.",no:"Mandarina verde, jazmín, vainilla salada, ámbar gris, sándalo.",ml:["30","50","80"],du:"8-10 h",e:"Fuerte",u:"Todo uso / Verano"},
+      {b:"Lancôme",n:"La Vie Est Belle",g:"Femenino",d:"Súper ventas mundial; dulce, alegre e iris.",no:"Iris, grosella negra, pera, jazmín, praliné, vainilla, pachulí.",ml:["30","50","75","100","150"],du:"9-12 h",e:"Muy Fuerte",u:"Otoño / Noche"},
+      {b:"Lancôme",n:"Idôle",g:"Femenino",d:"Rosa limpia, moderna y frasco ultradelgado.",no:"Pera, bergamota, rosa turca, jazmín, almizcle blanco, vainilla.",ml:["25","50","100"],du:"7-8 h",e:"Moderada",u:"Día / Oficina"},
+      {b:"Lancôme",n:"La Nuit Trésor",g:"Femenino",d:"Dulce afrodisíaco de frambuesa y praliné.",no:"Pera, frambuesa, fresa, rosa negra, vainilla, praliné, café.",ml:["30","50","100"],du:"9-11 h",e:"Fuerte",u:"Noche / Citas"},
+      {b:"Tom Ford",n:"Tobacco Vanille",g:"Unisex",d:"Referente mundial lujoso de tabaco y vainilla.",no:"Hoja de tabaco, especias, vainilla, cacao, haba tonka, frutos secos.",ml:["30","50","100","250"],du:"10-14 h",e:"Muy Fuerte",u:"Invierno / Formal"},
+      {b:"Tom Ford",n:"Black Orchid",g:"Unisex",d:"Oscuro, misterioso, terroso y chocolate.",no:"Trufa negra, grosella, orquídea negra, chocolate oscuro, incienso.",ml:["30","50","100"],du:"10+ h",e:"Fuerte",u:"Noche / Formal"},
+      {b:"Tom Ford",n:"Ombré Leather",g:"Unisex",d:"Cuero puro, suave, elegante y moderno.",no:"Cardamomo, cuero, jazmín sambac, ámbar, musgo, pachulí.",ml:["50","100","150"],du:"9-11 h",e:"Fuerte",u:"Otoño / Invierno"},
+      {b:"Tom Ford",n:"Lost Cherry",g:"Unisex",d:"Cereza licorosa, almendra y vainilla seductora.",no:"Cereza ácida, licor, almendra amarga, rosa, haba tonka, sándalo.",ml:["30","50","100"],du:"6-8 h",e:"Moderada",u:"Citas / Noche"},
+      {b:"Tom Ford",n:"Oud Wood",g:"Unisex",d:"Madera de oud limpia, ahumada y aristocrática.",no:"Oud, palo de rosa, cardamomo, pimienta de Sichuan, sándalo, vainilla.",ml:["30","50","100","250"],du:"6-8 h",e:"Moderada",u:"Formal / Oficina"},
+      {b:"Tom Ford",n:"Neroli Portofino",g:"Unisex",d:"Cítrico italiano ultra limpio y veraniego.",no:"Bergamota, mandarina, limón, neroli, flor de azahar, ámbar.",ml:["30","50","100"],du:"4-5 h",e:"Suave-Moderada",u:"Verano / Calor"},
+      {b:"Valentino",n:"Born in Roma Donna",g:"Femenino",d:"Moderno, urbano y vainilla adictiva.",no:"Grosella negra, pimienta rosa, jazmín, vainilla Bourbon, cachemira.",ml:["30","50","100"],du:"7-9 h",e:"Moderada-Fuerte",u:"Tarde-Noche / Citas"},
+      {b:"Valentino",n:"Born in Roma Uomo",g:"Masculino",d:"Fresco, dulce, moderno y juvenil.",no:"Notas minerales, hoja de violeta, sal, jengibre, vetiver.",ml:["50","100","150"],du:"7-8 h",e:"Moderada",u:"Diario / Salidas"},
+      {b:"Valentino",n:"Born in Roma Coral Fantasy",g:"Masculino",d:"Manzana roja dulce, tabaco y salvia.",no:"Manzana roja, cardamomo, lavanda, geranio, tabaco, pachulí.",ml:["50","100"],du:"8-9 h",e:"Fuerte",u:"Noche / Otoño"},
+      {b:"Valentino",n:"Born in Roma Intense",g:"Masculino",d:"Lavanda, vetiver y vainilla seductora.",no:"Vainilla, lavanda, vetiver.",ml:["50","100"],du:"8-10 h",e:"Fuerte",u:"Noche / Citas"},
+      {b:"Prada",n:"Prada L'Homme",g:"Masculino",d:"El rey del olor a limpio y jabón de lujo.",no:"Neroli, pimienta negra, iris, ámbar, violeta, cedro.",ml:["50","100","150"],du:"7-8 h",e:"Moderada",u:"Oficina / Diario"},
+      {b:"Prada",n:"Luna Rossa Black",g:"Masculino",d:"Atalcado, oscuro, dulce y misterioso.",no:"Bergamota, angélica, pachulí, cumarina, ámbar, almizcle.",ml:["50","100"],du:"8-9 h",e:"Moderada-Fuerte",u:"Noche / Citas"},
+      {b:"Prada",n:"Luna Rossa Ocean",g:"Masculino",d:"Fresco, moderno, atalcado y muy limpio.",no:"Bergamota, pimienta rosa, iris, lavanda, vetiver, caramelo.",ml:["50","100","150"],du:"7-8 h",e:"Moderada",u:"Diario / Oficina"},
+      {b:"Prada",n:"Prada Paradoxe",g:"Femenino",d:"Floral blanco dulce, moderno y muy viral.",no:"Pera, mandarina, bergamota, flor de azahar, ámbar, vainilla.",ml:["30","50","90"],du:"8+ h",e:"Moderada-Fuerte",u:"Todo uso / Diario"},
+      {b:"Gucci",n:"Gucci Bloom",g:"Femenino",d:"Jardín de flores blancas en botella.",no:"Nardos, jazmín, piscuala.",ml:["30","50","100"],du:"6-8 h",e:"Moderada",u:"Primavera / Día"},
+      {b:"Gucci",n:"Gucci Guilty Pour Homme",g:"Masculino",d:"Audaz, aromático y sofisticado.",no:"Lavanda, limón, flor de azahar, cedro, pachulí.",ml:["50","90","150"],du:"6-7 h",e:"Moderada",u:"Diario / Oficina"},
+      {b:"Gucci",n:"Gucci Flora Gorgeous Gardenia",g:"Femenino",d:"Dulce, floral y juvenil.",no:"Flor de peral, gardenia, jazmín, azúcar moreno, pachulí.",ml:["30","50","100"],du:"6-8 h",e:"Moderada",u:"Primavera / Día"},
+      {b:"Creed",n:"Aventus",g:"Masculino",d:"El nicho masculino más famoso del mundo.",no:"Piña ahumada, bergamota, grosella negra, abedul, pachulí, almizcle.",ml:["50","100","250","500"],du:"7-9 h",e:"Moderada-Fuerte",u:"Todo uso / Éxito"},
+      {b:"Creed",n:"Green Irish Tweed",g:"Masculino",d:"Verde, aristocrático, fresco y clásico.",no:"Hierba luisa, iris, hoja de violeta, ámbar gris, sándalo.",ml:["50","100","250"],du:"8+ h",e:"Moderada",u:"Primavera / Oficina"},
+      {b:"Creed",n:"Silver Mountain Water",g:"Unisex",d:"Fresco, alpino, té verde y metálico.",no:"Bergamota, mandarina, té verde, grosella negra, almizcle, sándalo.",ml:["50","100"],du:"5-6 h",e:"Suave-Moderada",u:"Verano / Día"},
+      {b:"Maison Francis Kurkdjian",n:"Baccarat Rouge 540 EDP",g:"Unisex",d:"El nicho más viral; lujo y dulzura aérea.",no:"Azafrán, jazmín, madera de ámbar, ámbar gris, resina de abeto, cedro.",ml:["35","70","200"],du:"10-14 h",e:"Fuerte",u:"Todo el año / Especial"},
+      {b:"Maison Francis Kurkdjian",n:"Grand Soir",g:"Unisex",d:"Ámbar dorado, vainilla y opulencia nocturna.",no:"Ámbar, benjuí, haba tonka, vainilla, ládano, lavanda.",ml:["35","70","200"],du:"10-12 h",e:"Fuerte",u:"Noche / Invierno"},
+      {b:"Parfums de Marly",n:"Layton",g:"Unisex",d:"Manzana especiada, vainilla y elegancia pura.",no:"Manzana, lavanda, bergamota, cardamomo, vainilla, sándalo.",ml:["75","125"],du:"9-11 h",e:"Fuerte",u:"Noche / Otoño-Invierno"},
+      {b:"Parfums de Marly",n:"Delina",g:"Femenino",d:"La rosa nicho más popular del planeta.",no:"Lichi, ruibarbo, bergamota, rosa turca, peonía, vainilla, cachemira.",ml:["30","75"],du:"9-11 h",e:"Fuerte",u:"Primavera / Eventos"},
+      {b:"Parfums de Marly",n:"Althaïr",g:"Masculino",d:"Vainilla Bourbon elegante, especiada y cálida.",no:"Canela, cardamomo, flor de azahar, vainilla Bourbon, praliné, madera.",ml:["75","125"],du:"9-11 h",e:"Moderada-Fuerte",u:"Invierno / Citas"},
+      {b:"Xerjoff",n:"Naxos",g:"Unisex",d:"Miel, tabaco, lavanda y cítricos italianos.",no:"Lavanda, bergamota, miel, canela, hoja de tabaco, vainilla, tonka.",ml:["100"],du:"10-12 h",e:"Muy Fuerte",u:"Otoño / Invierno"},
+      {b:"Xerjoff",n:"Erba Pura",g:"Unisex",d:"Explosión frutal dulce y almizclada interminable.",no:"Naranja siciliana, limón, notas frutales, almizcle blanco, ámbar, vainilla.",ml:["50","100"],du:"12+ h",e:"Extrema",u:"Fiesta / Verano"},
+      {b:"Louis Vuitton",n:"Imagination",g:"Masculino",d:"Cítrico limpio con té negro y jengibre de lujo.",no:"Cidra, bergamota, jengibre, neroli, té negro chino, ambroxan.",ml:["100","200"],du:"8-10 h",e:"Moderada-Fuerte",u:"Verano / Todo uso"},
+      {b:"Louis Vuitton",n:"Ombre Nomade",g:"Unisex",d:"Oud oscuro, incienso y frambuesa opulenta.",no:"Oud, incienso, frambuesa, rosa, azafrán, abedul, benjuí.",ml:["100","200"],du:"12+ h",e:"Extrema",u:"Noche / Invierno"},
+      {b:"Louis Vuitton",n:"Pacific Chill",g:"Unisex",d:"Jugo verde fresco, menta y frutas tropicales.",no:"Cidra, naranja, menta, grosella negra, albaricoque, albahaca.",ml:["100","200"],du:"6-8 h",e:"Moderada",u:"Verano / Calor"},
+      {b:"Le Labo",n:"Santal 33",g:"Unisex",d:"Sándalo cremoso, cedro, cardamomo, cuero y papiro.",no:"Sándalo, cedro, cardamomo, cuero, papiro.",ml:["15","50","100"],du:"10+ h",e:"Fuerte",u:"Todo el año"},
+      {b:"By Kilian",n:"Angels' Share",g:"Unisex",d:"Coñac, canela, roble, praliné y vainilla.",no:"Coñac, canela, roble, praliné, vainilla.",ml:["50","100"],du:"10+ h",e:"Fuerte",u:"Invierno / Noche"},
+      {b:"Mancera",n:"Cedrat Boise",g:"Unisex",d:"Cítrico amaderado y cuero versátil.",no:"Cítricos, maderas, cuero, especias.",ml:["60","120"],du:"8-10 h",e:"Fuerte",u:"Todo uso"},
+      {b:"Mancera",n:"Red Tobacco",g:"Unisex",d:"Tabaco, canela y vainilla con potencia nuclear.",no:"Tabaco, canela, vainilla, especias.",ml:["60","120"],du:"12+ h",e:"Extrema",u:"Invierno extremo"},
+      {b:"Maison Margiela",n:"Jazz Club",g:"Masculino",d:"Ron, tabaco, vainilla y vibra de bar clásico.",no:"Ron, tabaco, vainilla, pimienta rosa.",ml:["30","100"],du:"7-8 h",e:"Moderada",u:"Noche / Citas"},
+      {b:"Maison Margiela",n:"By the Fireplace",g:"Unisex",d:"Madera quemada, castaña asada y vainilla.",no:"Madera quemada, castaña asada, vainilla, clavo.",ml:["30","100"],du:"8+ h",e:"Moderada-Fuerte",u:"Invierno"},
+      {b:"Viktor & Rolf",n:"Spicebomb Extreme",g:"Masculino",d:"Tabaco, vainilla, comino y pimienta negra.",no:"Tabaco, vainilla, comino, pimienta negra.",ml:["50","90"],du:"9-11 h",e:"Fuerte",u:"Noche / Frío"},
+      {b:"Viktor & Rolf",n:"Flowerbomb",g:"Femenino",d:"Explosión floral dulce de té, jazmín, orquídea y pachulí.",no:"Té, jazmín, orquídea, pachulí.",ml:["30","50","100"],du:"8+ h",e:"Fuerte",u:"Todo uso"},
+      {b:"Mugler",n:"Angel",g:"Femenino",d:"Algodón de azúcar, chocolate, caramelo y pachulí.",no:"Algodón de azúcar, chocolate, caramelo, pachulí.",ml:["25","50","100"],du:"12+ h",e:"Muy Fuerte",u:"Invierno / Noche"},
+      {b:"Calvin Klein",n:"CK One",g:"Unisex",d:"Cítrico verde fresco y limpio.",no:"Té verde, bergamota, almizcle.",ml:["50","100","200"],du:"4-5 h",e:"Suave",u:"Diario / Verano"},
+      {b:"Guerlain",n:"Shalimar",g:"Femenino",d:"Clásico ambarado de vainilla, bergamota, iris y cedro.",no:"Vainilla, bergamota, iris, cedro.",ml:["30","50","90"],du:"8-10 h",e:"Fuerte",u:"Formal / Noche"},
+      {b:"Jo Malone",n:"Wood Sage & Sea Salt",g:"Unisex",d:"Brisa marina, salvia y ambrette.",no:"Sal marina, salvia, ambrette.",ml:["30","50","100"],du:"4-5 h",e:"Suave",u:"Día / Verano"},
+      {b:"Bvlgari",n:"Man in Black",g:"Masculino",d:"Ron, cuero, especias, nardos y haba tonka.",no:"Ron, cuero, especias, nardos, haba tonka.",ml:["60","100"],du:"7-9 h",e:"Moderada-Fuerte",u:"Formal / Noche"},
+      {b:"Montblanc",n:"Explorer",g:"Masculino",d:"Bergamota, vetiver, ambroxan y pachulí (tipo Aventus).",no:"Bergamota, vetiver, ambroxan, pachulí.",ml:["30","60","100","200"],du:"6-8 h",e:"Moderada",u:"Oficina / Diario"},
+      {b:"Ariana Grande",n:"Cloud",g:"Femenino",d:"Coco, crema batida, praliné, pera y almizcle dulce.",no:"Coco, crema batida, praliné, pera, almizcle.",ml:["30","50","100"],du:"7-8 h",e:"Moderada-Fuerte",u:"Diario / Casual"}
+    ];
+
+    let currentLang = 'es';
+    let cart = [];
+
+    const brandFilter = document.getElementById('brandFilter');
+    const uniqueBrands = [...new Set(perfumes.map(p => p.b))];
+    uniqueBrands.forEach(b => {
+      const opt = document.createElement('option');
+      opt.value = b;
+      opt.textContent = b;
+      brandFilter.appendChild(opt);
+    });
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const t = i18n[lang];
+      document.documentElement.lang = lang;
+      document.getElementById('t-banner').textContent = t.banner;
+      document.getElementById('t-nav-story').textContent = t.navStory;
+      document.getElementById('t-nav-catalog').textContent = t.navCatalog;
+      document.getElementById('t-nav-contact').textContent = t.navContact;
+      document.getElementById('t-cart-label').textContent = t.cartLabel;
+      document.getElementById('t-hero-badge').textContent = t.heroBadge;
+      document.getElementById('t-hero-sub').textContent = t.heroSub;
+      document.getElementById('t-btn-explore').textContent = t.btnExplore;
+      document.getElementById('t-btn-wa').textContent = t.btnWa;
+      document.getElementById('t-pay-title').textContent = t.payTitle;
+      document.getElementById('t-pay-desc').textContent = t.payDesc;
+      document.getElementById('t-story-title').textContent = t.storyTitle;
+      document.getElementById('t-story-p1').textContent = t.storyP1;
+      document.getElementById('t-story-p2').textContent = t.storyP2;
+      document.getElementById('t-catalog-title').textContent = t.catalogTitle;
+      document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+      brandFilter.options[0].textContent = t.allBrands;
+      const gf = document.getElementById('genderFilter');
+      gf.options[0].textContent = t.allGenders;
+      gf.options[1].textContent = t.genderMap.Masculino;
+      gf.options[2].textContent = t.genderMap.Femenino;
+      gf.options[3].textContent = t.genderMap.Unisex;
+      document.getElementById('t-contact-title').textContent = t.contactTitle;
+      document.getElementById('t-contact-desc').textContent = t.contactDesc;
+      document.getElementById('t-modal-title').textContent = t.modalTitle;
+      document.getElementById('t-lbl-name').textContent = t.lblName;
+      document.getElementById('t-lbl-currency').textContent = t.lblCurrency;
+      document.getElementById('t-lbl-notes').textContent = t.lblNotes;
+      document.getElementById('t-modal-pay-note').textContent = t.modalPayNote;
+      document.getElementById('t-btn-send-wa').textContent = t.sendWa;
+      renderPerfumes();
+      renderCart();
+    }
+
+    function renderPerfumes() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const brand = brandFilter.value;
+      const gender = document.getElementById('genderFilter').value;
+      const t = i18n[currentLang];
+      const grid = document.getElementById('perfumeGrid');
+      grid.innerHTML = '';
+
+      perfumes
+        .filter(p => {
+          const matchQ = !q || p.n.toLowerCase().includes(q) || p.b.toLowerCase().includes(q) || p.no.toLowerCase().includes(q);
+          const matchB = !brand || p.b === brand;
+          const matchG = !gender || p.g === gender;
+          return matchQ && matchB && matchG;
+        })
+        .forEach((p, idx) => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          const mlOptions = p.ml.map(m => `<option value="${m} ml">${m} ml</option>`).join('');
+          card.innerHTML = `
+            <div>
+              <div class="card-brand">${p.b}</div>
+              <div class="card-title">${p.n}</div>
+              <span class="card-gender">${t.genderMap[p.g]}</span>
+              <p class="card-desc">${p.d}</p>
+              <div class="card-meta">
+                <div><strong>${t.notes}:</strong> ${p.no}</div>
+                <div><strong>${t.duration}:</strong> ${p.du} · <strong>${t.sillage}:</strong> ${p.e}</div>
+                <div><strong>${t.ideal}:</strong> ${p.u}</div>
+              </div>
+            </div>
+            <div class="card-actions">
+              <select id="ml-${idx}">${mlOptions}</select>
+              <button class="btn-reserve" onclick="addToCart('${p.b.replace(/'/g,"\\'")}', '${p.n.replace(/'/g,"\\'")}', 'ml-${idx}')">
+                ${t.reserveBtn}
+              </button>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+    }
+
+    function addToCart(brand, name, selectId) {
+      const size = document.getElementById(selectId).value;
+      cart.push({ brand, name, size });
+      document.getElementById('cartCount').textContent = cart.length;
+      renderCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      document.getElementById('cartCount').textContent = cart.length;
+      renderCart();
+    }
+
+    function renderCart() {
+      const t = i18n[currentLang];
+      const container = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="color:var(--muted);font-size:0.85rem;">${t.emptyCart}</p>`;
+        return;
+      }
+      container.innerHTML = cart.map((item, i) => `
+        <div class="cart-item">
+          <div><strong>${item.name}</strong> (${item.brand}) — ${item.size}</div>
+          <button class="remove-item" onclick="removeFromCart(${i})">${t.remove}</button>
+        </div>
+      `).join('');
+    }
+
+    function openCart() { document.getElementById('cartModal').classList.add('open'); }
+    function closeCart() { document.getElementById('cartModal').classList.remove('open'); }
+
+    function sendWhatsAppOrder() {
+      const t = i18n[currentLang];
+      const name = document.getElementById('custName').value.trim();
+      const currency = document.getElementById('custCurrency').value;
+      const notes = document.getElementById('custNotes').value.trim();
+      let msg = `${t.waIntro}\n\n`;
+      if (cart.length > 0) {
+        cart.forEach((item, i) => {
+          msg += `${i + 1}. ${item.brand} - ${item.name} (${item.size})\n`;
+        });
+      } else {
+        msg += `- (Aún eligiendo / Still choosing)\n`;
+      }
+      msg += `\nMoneda de pago (transferencia): ${currency}`;
+      if (name) msg += `\nNombre: ${name}`;
+      if (notes) msg += `\nNotas/Dudas: ${notes}`;
+      const url = `https://wa.me/50433731784?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    document.getElementById('langSelect').addEventListener('change', e => applyLanguage(e.target.value));
+    document.getElementById('searchInput').addEventListener('input', renderPerfumes);
+    brandFilter.addEventListener('change', renderPerfumes);
+    document.getElementById('genderFilter').addEventListener('change', renderPerfumes);
+
+    renderPerfumes();
+    renderCart();
+  </script>
+</body>
+</html>
